@@ -267,7 +267,7 @@ def def_experiment(exper, desc=None):
     :return: ome-types Experiment
     """
     return model.Experiment(description=desc, experimenter_ref=exper,
-                            type=[model.Experiment_value.OTHER, model.Experiment_value.TIME_LAPSE])
+                            type=[model.Experiment_value.TIME_LAPSE])
 
 
 def def_project(proj_id, proj_name, desc):
