@@ -690,7 +690,7 @@ def read_tiling_info(folder):
 
 def define_image_metadata(overall_config_dict, img_config_dict, tiling_dict, fl_md=None):
     """Integrate project and image metadata to obtain comprehensive metadata dict
-used to create the OME-TIFF.
+    used to create the OME-TIFF.
 
     :param overall_config_dict: dict with overall metadata given by the user
     :param img_config_dict: dict with per-image metadata extracted from config file in image folder
@@ -722,14 +722,13 @@ used to create the OME-TIFF.
         )
     except (KeyError, TypeError):
         img_metadata["obj"] = def_obj()
-    
+
     img_metadata["lasers"] = [def_light_source(overall_config_dict["light_source_id_ht"])]
     img_metadata["leds"] = [
         def_light_source(overall_config_dict["light_source_id_fl0"]),
         def_light_source(overall_config_dict["light_source_id_fl1"]),
         def_light_source(overall_config_dict["light_source_id_fl2"])
     ]
-
     img_metadata["instr"] = def_instr(
         overall_config_dict["instr_id"],
         img_metadata["mic"],
@@ -738,11 +737,29 @@ used to create the OME-TIFF.
         img_metadata["obj"]
     )
 
-    img_metadata["channel_ht"] = def_channel("ht", overall_config_dict)
-    img_metadata["channel_bf"] = def_channel("bf", overall_config_dict)
-    img_metadata["channel_fl0"] = def_channel("fl0", overall_config_dict, img_config_dict)
-    img_metadata["channel_fl1"] = def_channel("fl1", overall_config_dict, img_config_dict)
-    img_metadata["channel_fl2"] = def_channel("fl2", overall_config_dict, img_config_dict)
+    try:
+        if img_config_dict["Images HT2D"] + img_config_dict["Images HT3D"] > 0:
+            img_metadata["channel_ht"] = def_channel("ht", overall_config_dict)
+    except KeyError:
+        img_metadata["channel_ht"] = def_channel("ht", overall_config_dict)
+    try:
+        if img_config_dict["Images BF"] > 0:
+            img_metadata["channel_bf"] = def_channel("bf", overall_config_dict)
+    except KeyError:
+        img_metadata["channel_bf"] = def_channel("bf", overall_config_dict)
+    for i in range(3):
+        try:
+            if img_config_dict["FLCH{}_Enable".format(i)] == "true":
+                img_metadata["channel_fl{}".format(i)] = def_channel(
+                    "fl{}".format(i), overall_config_dict, img_config_dict)
+        except KeyError:
+            try:
+                if img_config_dict["FLCH{}_Fluorophore_Emission".format(i)] > 0:
+                    img_metadata["channel_fl{}".format(i)] = def_channel(
+                        "fl{}".format(i), overall_config_dict, img_config_dict)
+            except KeyError:
+                img_metadata["channel_fl{}".format(i)] = def_channel(
+                    "fl{}".format(i), overall_config_dict, img_config_dict)
 
     img_metadata["anns"] = def_annotations(img_config_dict, tiling_dict, fl_md)
 
