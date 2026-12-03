@@ -1,5 +1,9 @@
 # Change Log
 
+## Version 0.5.9 (December 3, 2026)
+
+- Updated channel handling (only include them when they are used)
+
 ## Version 0.5.8 (August 25, 2026)
 
 - Added the resolution of resolution to 3 decimals (0.095 instead of 0.1)
