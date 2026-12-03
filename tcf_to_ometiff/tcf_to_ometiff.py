@@ -738,12 +738,12 @@ def define_image_metadata(overall_config_dict, img_config_dict, tiling_dict, fl_
     )
 
     try:
-        if img_config_dict["Images HT2D"] + img_config_dict["Images HT3D"] > 0:
+        if int(img_config_dict["Images HT2D"]) + int(img_config_dict["Images HT3D"]) > 0:
             img_metadata["channel_ht"] = def_channel("ht", overall_config_dict)
     except KeyError:
         img_metadata["channel_ht"] = def_channel("ht", overall_config_dict)
     try:
-        if img_config_dict["Images BF"] > 0:
+        if int(img_config_dict["Images BF"]) > 0:
             img_metadata["channel_bf"] = def_channel("bf", overall_config_dict)
     except KeyError:
         img_metadata["channel_bf"] = def_channel("bf", overall_config_dict)
@@ -754,7 +754,7 @@ def define_image_metadata(overall_config_dict, img_config_dict, tiling_dict, fl_
                     "fl{}".format(i), overall_config_dict, img_config_dict)
         except KeyError:
             try:
-                if img_config_dict["FLCH{}_Fluorophore_Emission".format(i)] > 0:
+                if int(img_config_dict["FLCH{}_Fluorophore_Emission".format(i)]) > 0:
                     img_metadata["channel_fl{}".format(i)] = def_channel(
                         "fl{}".format(i), overall_config_dict, img_config_dict)
             except KeyError:
